@@ -767,6 +767,14 @@ Defines a command string executed by the beacon itself, regardless of player pre
 *   **Context**: This command runs on every beacon tick cycle. It supports location placeholders `{beacon_x}`, `{beacon_y}`, `{beacon_z}`, `{beacon_world}`. It does NOT support `{player}` placeholders as it is not triggered by a player.
 *   **Executor**: Always executed by Console.
 
+#### **Silent**
+Defines whether the command should be executed silently.
+*   **Status**: Optional
+*   **Default**: `true`
+*   **Format**: Boolean (`true` / `false`)
+*   **True**: The command is executed silently. This prevents the command from sending messages to the command sender.
+*   **False**: The command is executed normally. This allows the command to send messages to the command sender.
+
 ### Behavioral Constraints & Edge Cases
 *   **Command Spam**: The effect triggers on every configured interval. Setting a command like `/give` on a 1-second interval will fill the player's inventory rapidly and spam the chat.
 *   **Asynchronous Safety**: Commands are dispatched on the main server thread. Heavy commands (like world edits or database queries) runs on the main thread and will lag the server.
@@ -781,6 +789,7 @@ Configures a monetary reward using an economy plugin command.
 - Type: COMMAND_EXECUTOR
   Command: "eco give {player} 5"
   Console: true
+  Silent: false
 ```
 
 **Example B: Messaging**
