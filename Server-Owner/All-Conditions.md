@@ -1,6 +1,6 @@
 # Conditions and Filters Reference
 
-This document serves as the primary manual for the **Condition System**, the decision-making engine behind every effect. Conditions act as "Gatekeepers"; they analyze the entity, the environment, and the beacon's status to determine if an effect should be applied.
+This guide explains the Condition System, which decides if an effect should apply to a player or entity.
 
 This guide details every available condition type, its behavioral nuances, and configuration parameters.
 

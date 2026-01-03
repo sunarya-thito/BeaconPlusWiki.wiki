@@ -1,6 +1,6 @@
 # Beacon Effects Configuration Manual
 
-This document provides an exhaustive technical reference for the configuration, behavior, and implementation of all beacon effects available within the BeaconPlus ecosystem. It is intended for server administrators and system integrators who require precise control over effect mechanics. Be advised that this document serves strictly as a configuration manual; it does not offer gameplay advice or strategic consulting.
+A complete reference for every beacon effect in BeaconPlus, detailing how to configure and control them. This guide lists all parameters, edge cases, and examples for each effect type.
 
 ---
 

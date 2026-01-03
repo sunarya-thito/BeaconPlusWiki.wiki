@@ -1,6 +1,6 @@
 # How to Install BeaconPlus
 
-Getting started with BeaconPlus is easy! accurate. This guide covers everything you need to know to get the plugin running smoothly on your server.
+This guide covers how to install and setup BeaconPlus on your server.
 
 ---
 

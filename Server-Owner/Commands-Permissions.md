@@ -1,6 +1,6 @@
 # Commands & Permissions Mastery
 
-BeaconPlus provides a robust command system for administration and a granular permission system for player control. This guide proactively explains the nuances of every subcommand and nodes you need to know.
+A complete list of commands and permissions to manage your BeaconPlus server.
 
 ---
 

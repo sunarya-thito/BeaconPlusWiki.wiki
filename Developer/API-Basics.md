@@ -1,6 +1,6 @@
 # API Basics
 
-BeaconPlus provides a robust API for developers to interact with beacons, players, and effects.
+BeaconPlus provides an API for developers to interact with beacons, players, and effects.
 
 ## Accessing the API
 

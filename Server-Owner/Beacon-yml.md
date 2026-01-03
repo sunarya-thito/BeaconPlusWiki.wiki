@@ -1,6 +1,6 @@
 # Beacon.yml Reference Guide
 
-The `beacon.yml` file is the core engine configuration for BeaconPlus. It dictates how beacons scan their surroundings, how their power is calculated, and how they interact with the vanilla game. This document provides a long-form, proactive guide for server owners to master their beacon networks.
+The `beacon.yml` file controls scanning mechanics, range calculations, and vanilla beacon overrides.
 
 ---
 

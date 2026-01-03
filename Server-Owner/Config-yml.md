@@ -1,6 +1,6 @@
 # Configuration Guide: config.yml
 
-The `config.yml` file handles the global settings for BeaconPlus. This is where you configure your economy, manage world names, and set up menu animations.
+The `config.yml` file controls global settings, economy links, and menu animations.
 
 ---
 

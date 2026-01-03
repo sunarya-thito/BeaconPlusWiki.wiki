@@ -1,6 +1,6 @@
 # Effect File Structure (Advanced Reference)
 
-This document is the **Comprehensive Technical Reference** for BeaconPlus effect configuration. It details every supported key, data type, and parsing rule found in the plugin source code.
+This guide details every supported key, data type, and parsing rule for BeaconPlus effect configuration.
 
 **Key Rule**: Configuration keys are **Confirmtory Case-Sensitive**. Follow the casing exactly as shown below.
 
