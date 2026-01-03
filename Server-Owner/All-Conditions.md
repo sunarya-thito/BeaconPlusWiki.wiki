@@ -6,29 +6,6 @@ This guide details every available condition type, its behavioral nuances, and c
 
 ---
 
-## **Table of Contents**
-
-1.  [Core Concepts](#core-concepts)
-2.  [Player & Identity Conditions](#player--identity-conditions)
-    *   [HAS_PERMISSION](#has_permission)
-    *   [IS_HOLDING](#is_holding)
-    *   [IS_ITEM_IN_HAND_ENCHANTED](#is_item_in_hand_enchanted)
-    *   [HAS_ITEM](#has_item)
-    *   [HAS_EFFECT](#has_effect)
-3.  [Entity & Type Filtering](#entity--type-filtering)
-    *   [TYPE_FILTER](#type_filter)
-4.  [Environment & World](#environment--world)
-    *   [WORLD_WHITELIST](#world_whitelist)
-5.  [Beacon Status Conditions](#beacon-status-conditions)
-    *   [POWER_REQUIREMENT](#power_requirement)
-    *   [FREE_POWER_REQUIREMENT](#free_power_requirement)
-    *   [TOTAL_ACTIVE_BEACON_EFFECTS](#total_active_beacon_effects)
-6.  [Access Control Integration](#access-control-integration)
-7.  [Logic Groups (AND/OR)](#logic-groups-andor)
-8.  [Advanced Scenarios](#advanced-scenarios)
-
----
-
 ## **Core Concepts**
 
 ### **The Evaluation Cycle**
