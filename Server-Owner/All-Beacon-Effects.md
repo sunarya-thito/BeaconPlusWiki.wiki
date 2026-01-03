@@ -877,8 +877,10 @@ Upon entering the zone, the system calculates and applies a set of `AttributeMod
 Defines the map of attributes to modify.
 *   **Status**: **Required**
 *   **Format**: Map (Key: Attribute Name, Value: List of Modifiers)
-*   **Keys**: Standard Bukkit Attribute names (e.g., `GENERIC_MAX_HEALTH`, `GENERIC_ATTACK_DAMAGE`, `GENERIC_MOVEMENT_SPEED`).
-*   **Modifier Structure**: Each attribute key accepts a list containing:
+*   **Keys**: Standard Bukkit/Minecraft Attribute names (e.g., `minecraft:scale`, `generic.max_health`).
+
+#### **Modifier Structure**
+Each attribute key accepts a list containing:
     *   `Amount` (Double): The value of the change.
     *   `Operation` (Enum): How the math is applied.
         *   `ADD_NUMBER` (Default): Adds X to base.
@@ -886,22 +888,19 @@ Defines the map of attributes to modify.
         *   `MULTIPLY_SCALAR_1`: Multiplies total by (1 + X).
 
 ### Behavioral Constraints & Edge Cases
-*   **Health Scaling**: Increasing `GENERIC_MAX_HEALTH` does not instantly heal the player to the new max. They will need to regenerate the empty hearts.
-*   **Speed Limits**: Extremely high `GENERIC_MOVEMENT_SPEED` values can cause chunk loading issues or kick the player for flying.
-*   ** Stacking**: This module adds a specific UUID-based modifier. It stacks with armor and potions, but does not stack with itself (the beacon ensures only one instance of its modifier exists on the player).
+*   **Health Scaling**: Increasing `generic.max_health` does not instantly heal the player to the new max. They will need to regenerate the empty hearts.
+*   **Speed Limits**: Extremely high `generic.movement_speed` values can cause chunk loading issues or kick the player for flying.
+*   **Stacking**: This module adds a specific UUID-based modifier. It stacks with armor and potions, but does not stack with itself (the beacon ensures only one instance of its modifier exists on the player).
 
 ### Configuration Examples
 
-**Example A: Tank Mode**
-Configures a zone that grants +20 Health (10 Hearts) and +1 Armor.
+**Example A: Scale (Size Modification)**
+Configures a zone that makes the player larger or smaller.
 ```yaml
 - Type: ATTRIBUTE_MODIFIER
   Modifiers:
-    GENERIC_MAX_HEALTH:
-      - Amount: 20.0
-        Operation: ADD_NUMBER
-    GENERIC_ARMOR:
-      - Amount: 1.0
+    minecraft:scale:
+      - Amount: 0.5
         Operation: ADD_NUMBER
 ```
 
@@ -910,10 +909,10 @@ Configures a zone with increased attack damage and speed.
 ```yaml
 - Type: ATTRIBUTE_MODIFIER
   Modifiers:
-    GENERIC_ATTACK_DAMAGE:
+    minecraft:generic.attack_damage:
       - Amount: 5.0
         Operation: ADD_NUMBER
-    GENERIC_MOVEMENT_SPEED:
+    minecraft:generic.movement_speed:
       - Amount: 0.1
         Operation: ADD_NUMBER
 ```
