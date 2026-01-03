@@ -1,19 +1,19 @@
-# Config.yml Reference Guide
+# Configuration Guide: config.yml
 
-The `config.yml` file handles the global environment for BeaconPlus. This includes how currency is handled across your network, how old data is migrated, and how menus are presented to players.
+The `config.yml` file handles the global settings for BeaconPlus. This is where you configure your economy, manage world names, and set up menu animations.
 
 ---
 
-## 1. Global Plugin Environment
+## 1. Basic Settings
 
 ### Default Language
-Sets the fallback language for your server.
-*   **Proactive Note**: Players can change their individual language in the Beacon Settings GUI. The `Default Language` is only used if the player hasn't made a choice yet.
-*   **Available Codes**: See the `plugins/BeaconPlus/languages/` folder for valid codes (e.g., `en_us`).
+Sets the fallback language for players who haven't selected one yet.
+*   **Tip**: Players can change their own language in the Beacon Settings GUI.
+*   **How to use**: Use the file codes found in the `plugins/BeaconPlus/languages/` folder (e.g., `en_us`).
 
 ### World Aliases
-Allows you to map technical world names to human-readable names.
-*   **Technical Importance**: Many placeholders (`{world}`) will output the raw folder name (e.g., `world_nether`). Aliases ensure your GUIs look professional.
+Gives your worlds nice, human-readable names in menus.
+*   **Why use this?**: By default, placeholders like `{world}` show the raw folder name (e.g., `world_nether`). Aliases let you display "The Underworld" instead.
 *   **YAML Example**:
     ```yaml
     World Alias:
@@ -24,26 +24,26 @@ Allows you to map technical world names to human-readable names.
 
 ---
 
-## 2. Economy Integration Deep Dive
+## 2. Connecting Your Economy
 
-BeaconPlus supports multiple primary economies and unlimited custom item-based economies.
+BeaconPlus lets you decide exactly what currency users pay with. You can mix and match different economy types for different upgrades.
 
-### Global Properties
-*   `Currency`: The symbol or unit suffix (e.g., `$`, `Coins`, `Points`).
-*   `Display Name`: How the currency is labeled in the "Upgrade Cost" section of the GUI.
-*   `Format`: A template for the cost display. Supports `{amount}` and `{economy_currency}`.
+### Global Options
+*   `Currency`: The symbol (e.g., `$`) or text (e.g., `Coins`) shown in menus.
+*   `Display Name`: The label used in the "Upgrade Cost" description.
+*   `Format`: How the price looks (e.g., `Cost: {amount} {economy_currency}`).
 
-### Economy Providers
+### Supported Providers
 1.  **Vault (Standard Money)**:
-    *   *Requirements*: Needs Vault and an economy plugin (like EssentialsX or Treasury).
-    *   *Precautions*: If Vault is present but no economy plugin is found, BeaconPlus will disable this provider automatically.
+    *   Uses your server's main economy (requires Vault + EssentialsX/CMI).
+    *   *Note*: Automatically disabled if no economy plugin is found.
 2.  **PlayerPoints**:
-    *   *Requirements*: Needs the PlayerPoints plugin.
-    *   *Use Case*: Ideal for "premium" currency integration.
+    *   Uses the PlayerPoints plugin for premium currency.
 3.  **Level & Exp**:
-    *   *Mechanics*: Uses the player's vanilla experience. `Level` consumes whole levels; `Exp` consumes raw experience points.
+    *   **Level**: Costs usage Vanilla Experience Levels (e.g., 30 Levels).
+    *   **Exp**: Costs raw Experience Points.
 4.  **Item (Material-based)**:
-    *   *Mechanics*: Consumes physical items from the player's inventory.
+    *   Players pay with physical items from their inventory.
     *   **YAML Example (Custom Emerald Currency)**:
         ```yaml
         Item:
@@ -57,28 +57,27 @@ BeaconPlus supports multiple primary economies and unlimited custom item-based e
 
 ---
 
-## 3. Legacy Migration Safety Protocol
+## 3. Upgrading from Version 2
 
-If you are upgrading from BeaconPlus v2 to v3, this section is critical.
+If you are updating from an older version of BeaconPlus, follow these steps to move your data safely.
 
 ### The Conversion Process
-When `Enable` is set to `true`, the plugin will attempt to read your old `FlatDB` files and convert them into the new v3 storage format.
+When `Enable` is set to `true`, the plugin will read your old `FlatDB` files and convert them to the v3 format.
 
-### Precautions for Server Owners:
-1.  **Backup Everything**: Before enabling migration, ZIP your entire `plugins/BeaconPlus` folder. 
-2.  **Effect Mapping**: v3 uses different internal IDs for effects. Use the `Effect Mapping` section to "translate" your old progress.
-    *   *Example*: `experience: "exp_boost"` tells the plugin that anyone who had the "experience" effect in v2 should now have "exp_boost" in v3.
-3.  **One-Time Process**: Migration usually runs once per player. Once a player is converted, their v2 data is essentially ignored by v3.
+### Important Steps:
+1.  **Backup**: Always ZIP your `plugins/BeaconPlus` folder before starting.
+2.  **Effect Mapping**: v3 uses different IDs for effects. The `Effect Mapping` section lets you link old IDs to new ones (e.g., `experience: "exp_boost"`).
+3.  **One-Time Run**: Migration happens once per player. After that, the old data is ignored.
 
 ---
 
-## 4. UI Rendering & Animations
+## 4. Menu Animations
 
-This section controls the "fancy" visual effects when opening and navigating menus.
+Make your menus look dynamic with opening animations.
 
-*   **Animation Types**: `SLIDE`, `DISSOLVE`, `EXPAND`, `RANDOM`.
-*   **Performance Note**: These animations are purely client-side rendering (filling inventory slots with items). While extremely low impact, they can be disabled in `gui.yml` if your players prefer "instant" menus.
-*   **Covers**: When a menu "slides", the plugin fills the empty slots with "Cover" items. You can customize these in `config.yml`.
+*   **Types**: `SLIDE`, `DISSOLVE`, `EXPAND`, `RANDOM`.
+*   **Performance**: All animations are client-side (visual items only) and have zero impact on server TPS.
+*   **Custom Covers**: You can choose what blocks are used for the "Slide" animation background.
 
 **YAML Example**:
 ```yaml
@@ -94,11 +93,8 @@ Animations:
 
 ---
 
-## 5. Proactive FAQ Answered via Documentation
+## 5. Frequently Asked Questions
 
-*   **"Can I use multiple economies for one upgrade?"**: No, an individual Level upgrade must be purchased with one currency type (e.g., just Emeralds). However, different effects or tiers can use different currencies.
-*   **"What happens if a world isn't in World Aliases?"**: The plugin will just use the raw folder name. It won't crash or cause errors.
-*   **"Is migration required?"**: No. If you are starting a fresh server, set `Legacy Conversion.Enable: false` to save a tiny amount of startup time.
-
-
-
+*   **"Can I combine economies for one upgrade?"**: No. A single upgrade level must cost one specific currency (e.g., only Money or only Levels).
+*   **"What if I don't set a World Alias?"**: The plugin will just display the original folder name. It won't cause any errors.
+*   **"Do I need to enable migration?"**: No. If this is a new server installation, set `Legacy Conversion.Enable: false` for a slightly faster startup.

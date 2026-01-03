@@ -1,181 +1,336 @@
-# All Conditions & Filters Reference
+# Conditions and Filters Reference
 
-Conditions are the "brains" of BeaconPlus. They determine who receives an effect, when an upgrade is possible, and which entities are ignored. This document provides a deep dive into the condition system, logic gates, and filtering syntax.
+This document serves as the primary manual for the **Condition System**, the decision-making engine behind every effect. Conditions act as "Gatekeepers"; they analyze the entity, the environment, and the beacon's status to determine if an effect should be applied.
 
----
-
-## 1. Condition Fundamentals
-
-Every condition in BeaconPlus is a map containing a `Type` and optional logic flags.
-
-*   **`Type`**: The ID of the condition logic.
-*   **`Negate`**: (Boolean) If set to `true`, the condition's result is flipped. A "Success" becomes a "Failure", and vice versa.
-*   **Performance Note**: Simple conditions (like `HAS_PERMISSION`) are processed instantly. Complex filters (like `TYPE_FILTER`) or those scanning inventories (`HAS_ITEM`) have a higher processing cost. In a server with hundreds of beacons, avoid unnecessary inventory scans.
+This guide details every available condition type, its behavioral nuances, and configuration parameters.
 
 ---
 
-## 2. Player & Item Conditions
+## **Table of Contents**
 
-### `HAS_PERMISSION`
-Checks if the target player possesses a specific permission node.
-
-*   **Mechanics**: Uses the standard Vault/Permissions API.
-*   **YAML Example**:
-    ```yaml
-    - Type: HAS_PERMISSION
-      Permission: "beaconplus.vip.perks"
-      Negate: false
-    ```
-
-### `IS_HOLDING`
-Checks what item the player is currently holding in their main hand.
-
-*   **Mechanics**: Compares the held item against a template. Supports NBT, display names, and materials.
-*   **YAML Example**:
-    ```yaml
-    - Type: IS_HOLDING
-      Item:
-        type: NETHERITE_SWORD
-        meta:
-          display-name: "&6Excalibur"
-    ```
-
-### `HAS_ITEM`
-Scans the player's entire inventory for a specific item.
-
-*   **Precautions**: This is more performance-intensive than `IS_HOLDING`. Use it sparingly if the beacon range is very large or if there are many entities.
-*   **YAML Example**:
-    ```yaml
-    - Type: HAS_ITEM
-      Item:
-        type: EMERALD
-        amount: 64
-    ```
-
-### `IS_ITEM_IN_HAND_ENCHANTED`
-Specifically checks for enchantments on the held item.
-
-*   **Parameters**:
-    *   `Enchantment`: The name of the enchantment (e.g., `SHARPNESS`, `DIG_SPEED`).
-    *   `Level`: The minimum level required.
-*   **YAML Example**:
-    ```yaml
-    - Type: IS_ITEM_IN_HAND_ENCHANTED
-      Enchantment: "SHARPNESS"
-      Level: 5
-    ```
+1.  [Core Concepts](#core-concepts)
+2.  [Player & Identity Conditions](#player--identity-conditions)
+    *   [HAS_PERMISSION](#has_permission)
+    *   [IS_HOLDING](#is_holding)
+    *   [IS_ITEM_IN_HAND_ENCHANTED](#is_item_in_hand_enchanted)
+    *   [HAS_ITEM](#has_item)
+    *   [HAS_EFFECT](#has_effect)
+3.  [Entity & Type Filtering](#entity--type-filtering)
+    *   [TYPE_FILTER](#type_filter)
+4.  [Environment & World](#environment--world)
+    *   [WORLD_WHITELIST](#world_whitelist)
+5.  [Beacon Status Conditions](#beacon-status-conditions)
+    *   [POWER_REQUIREMENT](#power_requirement)
+    *   [FREE_POWER_REQUIREMENT](#free_power_requirement)
+    *   [TOTAL_ACTIVE_BEACON_EFFECTS](#total_active_beacon_effects)
+6.  [Access Control Integration](#access-control-integration)
+7.  [Logic Groups (AND/OR)](#logic-groups-andor)
+8.  [Advanced Scenarios](#advanced-scenarios)
 
 ---
 
-## 3. Entity & World Conditions
+## **Core Concepts**
 
-### `TYPE_FILTER`
-The most powerful tool for targeting specific mobs or groups.
+### **The Evaluation Cycle**
+Conditions are checked every single time the beacon "ticks" (updates). If a player meets the condition on Tick A but drops their required item before Tick B, the effect will immediately cease on the next update.
 
-*   **Mechanics**: Uses a custom-built logical string parser.
-*   **Filter Syntax Mastery**:
-    *   **Keywords**: `ANIMALS`, `MONSTER`, `CREATURE`, `TAMED`, `ENEMY`, and any `EntityType` (e.g., `ZOMBIE`, `CREEPER`).
-    *   **Operators**: `and` (`&&`), `or` (`||`), `xor` (`^`), `not` (`!`).
-    *   **Grouping**: Use parentheses `( )` for complex priority.
-*   **Examples**:
-    *   `MONSTER and not CREEPER`: Affects all monsters except creepers.
-    *   `ZOMBIE or SKELETON`: Affects only those two types.
-    *   `(ANIMALS or VILLAGER) and !TAMED`: Affects wild animals and villagers, but ignores pets.
-
-*   **YAML Example**:
-    ```yaml
-    - Type: TYPE_FILTER
-      Filter: "MONSTER and !CREEPER"
-    ```
-
-### `WORLD_WHITELIST`
-Restricts the effect/condition to specific worlds.
-
-*   **YAML Example**:
-    ```yaml
-    - Type: WORLD_WHITELIST
-      World List:
-        - world
-        - world_nether
-    ```
+### **Negation**
+Every condition supports the `Negate: true` parameter. This inverts the result.
+*   **Normal**: "Does the player have Permission X?" -> Yes -> **Allow**.
+*   **Negated**: "Does the player have Permission X?" -> Yes -> **Deny**.
 
 ---
 
-## 4. Beacon Logic & Power
+## **Player & Identity Conditions**
 
-### `POWER_REQUIREMENT`
-Checks the raw "Potential Power" of the beacon (based on its pyramid).
+### **HAS_PERMISSION**
+Evaluates the player's permissions list. This is the most efficient and common way to restrict effects to Ranks, VIPs, or Staff.
 
-*   **YAML Example**:
-    ```yaml
-    - Type: POWER_REQUIREMENT
-      Minimum: 100
-      Maximum: 500
-    ```
+**Dynamic Capabilities**:
+This condition supports **Placeholders** within the permission node itself. This allows for advanced, dynamic permission checks based on other variables.
+*   *Static Example*: `beaconplus.vip` checks strictly for that node.
+*   *Dynamic Example*: `beaconplus.level.{level}` would verify if the player has `beaconplus.level.5` if they are currently Level 5.
 
-### `FREE_POWER_REQUIREMENT`
-Checks if the beacon has enough *unused* power. This is crucial for effects that should "shut down" if too many other things are running.
+**Parameters**
+| Parameter | Type | Default | Function |
+| :--- | :--- | :--- | :--- |
+| `Permission` | Text | `null` | The permission node string to evaluate. Case-sensitive depending on your permission plugin. |
+| `Negate` | True/False | `false` | If `true`, the condition passes only if the player **lacks** the permission. |
 
-*   **YAML Example**:
-    ```yaml
-    - Type: FREE_POWER_REQUIREMENT
-      Minimum: 10
-    ```
-
-### `TOTAL_ACTIVE_BEACON_EFFECTS`
-Checks how many different effects are currently toggled on at this beacon. Useful for "balancing" high-tier rewards.
+**Example: The Regulars Only**
+```yaml
+- Type: HAS_PERMISSION
+  Permission: "group.default"
+  Negate: true # Only allow people who are NOT in the default group
+```
 
 ---
 
-## 5. Logic Gates (Nesting)
+### **IS_HOLDING**
+Inspects the item held in the user's **Main Hand**. This is a strict "Identity Check" of the item. It matches not just the material, but the display name, lore, and custom model data. This enables "RPG Class" mechanics where holding a "Cleric's Wand" (Stick) grants regeneration.
 
-You can combine any number of conditions using logic gates. These gates can be nested indefinitely.
+**Parameters**
+| Parameter | Type | Default | Function |
+| :--- | :--- | :--- | :--- |
+| `Item` | Item Section | `null` | The template to match against. |
+| `Negate` | True/False | `false` | If `true`, passes only if the player is holding *anything else*. |
 
-### `AND_LOGIC`
-Succeeds only if **ALL** nested conditions are met.
+**Behavioral Notes**
+*   **Amount Ignored**: The evaluation ignores stack size. Holding 1 Diamond Sword is treated the same as holding 2.
+*   **Strict Meta**: If the configuration specifies a Name, an item of the same Material *without* the name will fail. Conversely, an item *with* the name but wrong Material will also fail.
 
-**YAML Example**:
+**Example: The King's Scepter**
+```yaml
+- Type: IS_HOLDING
+  Item:
+    type: GOLDEN_HOE
+    meta:
+      display-name: "&6King's Scepter"
+      custom-model-data: 1234
+```
+
+---
+
+### **IS_ITEM_IN_HAND_ENCHANTED**
+Scans the item in the Main Hand for a specific enchantment and level.
+
+**Parameters**
+| Parameter | Type | Default | Function |
+| :--- | :--- | :--- | :--- |
+| `Enchantment` | Text | `null` | The official enchantment name (e.g., `DAMAGE_ALL` for Sharpness). |
+| `Level` | Number | `0` | The minimum required level. |
+| `Negate` | True/False | `false` | Inverts the check. |
+
+**Example: Sharpness V Requirement**
+```yaml
+- Type: IS_ITEM_IN_HAND_ENCHANTED
+  Enchantment: DAMAGE_ALL
+  Level: 5
+```
+
+---
+
+### **HAS_ITEM**
+Performs a deep scan of the player's **Entire Inventory**, including the Armor slots, Offhand, and Main Inventory.
+
+**Parameters**
+| Parameter | Type | Default | Function |
+| :--- | :--- | :--- | :--- |
+| `Item` | Item Section | `null` | The template to search for. |
+| `Negate` | True/False | `false` | If `true`, the user must **not** have the item anywhere. |
+
+**Behavioral Notes**
+*   **Cumulative Counting**: The system counts the *total* amount found. If you require 64 diamonds, having two stacks of 32 in different slots satisfies the condition.
+*   **Performance Caution**: Scanning 41 slots (Inventory + Armor + Offhand) for every player, every second, is a "heavy" operation. On servers with >100 players, purely permission-based checks are lighter.
+
+**Example: The Emerald Ticket**
+```yaml
+- Type: HAS_ITEM
+  Item:
+    type: PAPER
+    meta:
+      display-name: "&aEntry Ticket"
+```
+
+---
+
+### **HAS_EFFECT**
+Checks if the player currently suffers from (or enjoys) a specific status effect.
+
+**Parameters**
+| Parameter | Type | Default | Function |
+| :--- | :--- | :--- | :--- |
+| `Effect` | Text | `null` | The Potion Effect name (e.g., `POISON`). |
+| `Negate` | True/False | `false` | If `true`, passes only if the player is free of the effect. |
+
+**Example: The Cure Station**
+Only applies checks to players who are actually poisoned.
+```yaml
+- Type: HAS_EFFECT
+  Effect: POISON
+```
+
+---
+
+## **Entity & Type Filtering**
+
+### **TYPE_FILTER**
+This is the powerful engine used to target specific Mobs. It employs a **String-Based Logic Parser**, allowing you to write complex sentences to define your target group.
+
+**The Filter Syntax**
+You can combine keywords using Boolean Operators:
+*   `and` / `&&` : Both must be true.
+*   `or` / `||` : Either can be true.
+*   `not` / `!` : Inverts the next term.
+*   `xor` : One must be true, but not both.
+*   `()` : Parentheses group logic.
+
+**Available Keywords** (Case Insensitive)
+*   **Categories**:
+    *   `MONSTER`: Skeletons, Zombies, Creepers, etc.
+    *   `ANIMALS`: Cows, Pigs, Sheep, etc.
+    *   `TAMED`: Any animal that has an owner (Dogs, Cats).
+    *   `ENEMY`: Any entity currently targeting a player.
+*   **Specific Types**: `ZOMBIE`, `SKELETON`, `VILLAGER`, `IRON_GOLEM`, etc.
+
+**Parameters**
+| Parameter | Type | Default | Function |
+| :--- | :--- | :--- | :--- |
+| `Filter` | Text | `null` | The logic string. |
+
+**Examples**
+1.  **Target only Hostiles, but save the Creepers**:
+    `Filter: "MONSTER and !CREEPER"`
+2.  **Target generic animals, but ignore Pets**:
+    `Filter: "ANIMALS and !TAMED"`
+3.  **Target Undead only**:
+    `Filter: "ZOMBIE or SKELETON or WITHER_SKELETON"`
+
+---
+
+## **Environment & World**
+
+### **WORLD_WHITELIST**
+A valid-or-invalid check against the list of loaded world names.
+
+**Parameters**
+| Parameter | Type | Default | Function |
+| :--- | :--- | :--- | :--- |
+| `World List` | List | `[]` | Exact names of allowed worlds. |
+
+**Example: Nether Only**
+```yaml
+- Type: WORLD_WHITELIST
+  World List:
+    - "world_nether"
+```
+
+---
+
+## **Beacon Status Conditions**
+
+### **POWER_REQUIREMENT**
+Inspects the total "Pyramid Power" generated by the physical blocks (Gold/Iron/Emerald) beneath the beacon.
+
+**Parameters**
+| Parameter | Type | Default | Function |
+| :--- | :--- | :--- | :--- |
+| `Minimum` | Number | `-1` | The lowest allowed power level. |
+| `Maximum` | Number | `-1` | The highest allowed power level. |
+
+**Behavioral Notes**
+*   This checks the *Potential* power, not the used power. It verifies the physical size and quality of the pyramid.
+
+---
+
+### **FREE_POWER_REQUIREMENT**
+Perform strict math: `Available = TotalPower - UsedPower`. This condition creates a "Budgeting" system where players cannot activate too many high-tier effects if their pyramid is too small.
+
+**Parameters**
+| Parameter | Type | Default | Function |
+| :--- | :--- | :--- | :--- |
+| `Minimum` | Number | `-1` | The amount of "spare change" power required. |
+
+**Example: Budget Check**
+"You must have 50 spare power to activate Regeneration".
+```yaml
+- Type: FREE_POWER_REQUIREMENT
+  Minimum: 50
+```
+
+---
+
+### **TOTAL_ACTIVE_BEACON_EFFECTS**
+Counts the number of *distinct* effects running on the beacon. It does not count Tiers; Speed 1 and Speed 2 are usually treated as the "Speed" effect family, but depending on configuration might be distinct.
+
+**Parameters**
+| Parameter | Type | Default | Function |
+| :--- | :--- | :--- | :--- |
+| `Maximum` | Number | `-1` | The cap. If the beacon has more effects than this running, the condition fails. |
+
+---
+
+## **Access Control Integration**
+
+These conditions interface directly with the Beacon's UI Whitelist.
+
+*   **`IS_WHITELISTED`**: Checks if the player's name appears on the whitelist page.
+*   **`IS_BLACKLISTED`**: Checks if the player's name appears on the blacklist page.
+*   **`HAS_WHITELIST`**: Checks if the specific beacon is currently set to "Whitelist Mode".
+*   **`HAS_BLACKLIST`**: Checks if the specific beacon is currently set to "Blacklist Mode".
+
+**Usage Tip**:
+You usually want to combine these. For example, "Allow Access IF (Player is Whitelisted AND Mode is Whitelist) OR (Mode is Public)".
+
+---
+
+## **Logic Groups (AND/OR)**
+
+You can nest conditions infinitely to create complex decision trees.
+
+### **AND_LOGIC**
+Requires **every single condition** in the list to pass. If even one fails, the entire group fails.
+*   *Optimization Tip*: Place the "Fastest" checks first. If the first check (e.g. Permission) fails, the system stops checking the others (e.g. Inventory Scan), saving performance.
+
+**Example**
 ```yaml
 - Type: AND_LOGIC
   Conditions:
     - Type: HAS_PERMISSION
-      Permission: "beaconplus.vip"
-    - Type: POWER_REQUIREMENT
-      Minimum: 200
+      Permission: "vip"
+    - Type: IS_HOLDING
+      Item:
+        type: DIAMOND
 ```
 
-### `OR_LOGIC`
-Succeeds if **AT LEAST ONE** nested condition is met.
+### **OR_LOGIC**
+Requires **only one** condition to pass. If the first one passes, the system skips the rest and approves access.
 
-**YAML Example**:
+**Example**
 ```yaml
 - Type: OR_LOGIC
   Conditions:
     - Type: HAS_PERMISSION
-      Permission: "beaconplus.admin"
-    - Type: HAS_ITEM
-      Item:
-        type: NETHER_STAR
+      Permission: "admin"
+    - Type: HAS_PERMISSION
+      Permission: "moderator"
 ```
 
 ---
 
-## 6. Access List Integration
+### Configuration Examples
 
-Conditions can also target the beacon's unique Whitelist/Blacklist.
+**Example A: Class Requirement**
+Combines permission and item checks.
+```yaml
+- Type: AND_LOGIC
+  Conditions:
+    - Type: HAS_PERMISSION
+      Permission: "rpg.class.paladin"
+    - Type: IS_HOLDING
+      Item:
+        type: GOLDEN_SWORD
+        meta:
+          display-name: "&6Holy Blade"
+```
 
-*   **`IS_WHITELISTED`**: Success if the player is on the beacon's whitelist.
-*   **`IS_BLACKLISTED`**: Success if the player is on the beacon's blacklist.
-*   **`HAS_WHITELIST`**: Success if the beacon owner has actually enabled a whitelist.
+**Example B: Entity Target Filter**
+Restricts logic to specific entity groups.
+```yaml
+- Type: TYPE_FILTER
+  Filter: "MONSTER and !IRON_GOLEM"
+```
 
----
-
-## Proactive Precautions for Server Owners
-
-1.  **Logic Depth**: While you can nest `AND_LOGIC` inside `OR_LOGIC` inside another `AND_LOGIC`, each layer adds a tiny amount of overhead. Try to flatten your logic where possible.
-2.  **Filter Strings**: Be precise in your `TYPE_FILTER`. Using `(ZOMBIE or CREEPER or SKELETON or SPIDER)` is slightly faster than `MONSTER`.
-3.  **Permissions**: Permissions are the most efficient way to handle player tiers. If you have "VIP Effects", use `HAS_PERMISSION` as the very first condition in an `AND_LOGIC` block to "short-circuit" the check for regular players.
-4.  **Inventory Scans**: Avoid using `HAS_ITEM` for effects that tick every second (like standard Potion effects) if you have many players. It forces the server to iterate through 36+ inventory slots every tick.
-
-
-
+**Example C: Rank or Item**
+Allows access via either permission or physical token.
+```yaml
+- Type: OR_LOGIC
+  Conditions:
+    - Type: HAS_PERMISSION
+      Permission: "rank.vip"
+    - Type: HAS_ITEM
+      Item:
+        type: PAPER
+        meta:
+          display-name: "&bVIP Trial Token"
+```

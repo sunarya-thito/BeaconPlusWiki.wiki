@@ -1,65 +1,63 @@
-# Installation & Initial Setup
+# How to Install BeaconPlus
 
-Setting up BeaconPlus is straightforward, but ensuring your environment is optimized from day one will prevent technical debt later. This guide covers the installation process, prerequisites, and common proactive fixes.
-
----
-
-## 1. Technical Prerequisites
-
-Before installing, ensure your server meets these requirements:
-*   **Version**: Minecraft 1.13 or newer (Full support for the latest 1.20+ releases).
-*   **Java**: Java 17 or higher is required for the latest builds.
-*   **Platforms**: Spigot, Paper (Recommended), Folia, or any similar fork. *Paper is highly recommended for its optimized entity tracking.*
-
-### Optional (But Recommended) Dependencies:
-*   **Vault**: Required if you plan to use standard "Money" for upgrades.
-*   **Economy Plugin**: EssentialsX, Treasury, or CMI (required alongside Vault).
-*   **PlayerPoints**: If you want to use a points-based economy.
-*   **PAPI (PlaceholderAPI)**: If you want to use BeaconPlus data in other plugins (like scoreboards).
+Getting started with BeaconPlus is easy! accurate. This guide covers everything you need to know to get the plugin running smoothly on your server.
 
 ---
 
-## 2. Step-by-Step Installation
+## 1. Before You Start
 
-1.  **Download**: Obtain the `BeaconPlus-v3.jar` file.
-2.  **Upload**: Place the `.jar` into your server's `plugins/` directory.
-3.  **Startup**: Start your server. BeaconPlus will generate several default configuration files:
-    *   `config.yml`: Global logic.
-    *   `beacon.yml`: Core mechanics.
-    *   `gui.yml`: UI customization.
-    *   `storage.yml`: Data backend settings.
-    *   `effects/`: Individual effect files.
+Make sure your server meets these requirements:
+*   **Minecraft Version**: 1.13 or newer (fully supports 1.20+).
+*   **Java Version**: Java 17 or higher is required.
+*   **Server Software**: Works on Spigot, Paper, or Folia.
+    *   **Tip**: We highly recommend **Paper** for better performance with beacons and entities.
+
+### Recommended Add-ons
+*   **Vault**: Required if you want players to use money for upgrades.
+*   **Economy Plugin**: You need something like EssentialsX or CMI to handle the money itself.
+*   **PlayerPoints**: Optional, if you prefer a secondary "premium" currency.
+*   **PlaceholderAPI**: Useful if you want to show beacon stats on scoreboards or menus.
+
+---
+
+## 2. Installation Steps
+
+1.  **Download**: Get the latest `BeaconPlus.jar` file.
+2.  **Upload**: Put the `.jar` file into your server's `plugins/` folder.
+3.  **Start**: Restart your server. The plugin will create these folders and files:
+    *   `config.yml`: Basic plugin settings.
+    *   `beacon.yml`: Core beacon behavior.
+    *   `gui.yml`: Menu customization.
+    *   `storage.yml`: Database settings.
+    *   `effects/`: Custom effect files.
     *   `languages/`: Translation files.
-4.  **Configuration**: Open the generated files and adjust settings to your liking. (See the [Configuration Guide](-Config-yml) for details).
-5.  **Reload**: Run `/beaconplus reload` to apply any changes.
+4.  **Customize**: Edit the files to fit your server's style. (Check the [Configuration Guide](Config-yml) for details).
+5.  **Reload**: Type `/beaconplus reload` to apply changes instantly.
 
 ---
 
-## 3. Proactive Troubleshooting & Tips
+## 3. Common Issues & Fixes
 
 ### "Plugin will not enable"
-*   **Check Java Version**: If you see "UnsupportedClassVersionError", you are running an outdated version of Java. Update to Java 17+.
-*   **Check Logs**: BeaconPlus prints detailed error messages if a configuration file has a YAML syntax error (e.g., a missing colon or bad indentation).
+*   **Java Error**: If you see `UnsupportedClassVersionError`, your server is running an old version of Java. Update to Java 17+.
+*   **YAML Error**: If there's a syntax error in your config (like a missing colon), check the console/logs for a specific line number.
 
-### "Eco upgrades aren't working"
-*   **Vault Dependency**: Ensure Vault is successfully loaded. Run `/plugins` – if Vault is red, check if you have a compatible economy plugin installed.
+### "I can't buy upgrades"
+*   **Check Vault**: Type `/plugins`. If Vault is red, you might be missing an economy plugin (like EssentialsX).
 
-### "Beacons aren't tracking"
-*   **World Compatibility**: Ensure your world names don't contain special characters or spaces. While supported, they can sometimes cause issues with certain storage backends.
+### "Beacons aren't working"
+*   **World Names**: Avoid using special characters or spaces in your world names, as this can sometimes confuse the database.
 
-### Proactive Best Practice: The "Dry Run"
-If you are planning a massive customized configuration, test it on a local "Sandbox" server first. Copying and pasting large YAML configurations into a live server can sometimes lead to unexpected behavior if there are typos.
+> [!TIP]
+> **Pro Tip**: If you're planning a complex setup, test it on a local server first. It's safer than editing files on a live server!
 
 ---
 
-## 4. Initial Economy Choice
+## 4. Choosing Your Economy
 
-During your first setup, decide your primary economy.
-*   If you want a **Survival** feel: Use `Level` or `Exp`.
-*   If you want a **Server Shop** feel: Use `Vault`.
-*   If you want a **Premium** feel: Use `PlayerPoints`.
+Decide how players will pay for upgrades:
+*   **Survival Style**: Pay with Experience Levels or Points.
+*   **Server Shop**: Pay with Money (Vault).
+*   **Premium**: Pay with PlayerPoints or specific Items (like Emeralds).
 
-*Note: You can change this at any time, but doing so after players have started upgrading might cause confusion if costs shift from one currency to another.*
-
-
-
+You can mix and match these later, but picking a primary one now helps keep things consistent.

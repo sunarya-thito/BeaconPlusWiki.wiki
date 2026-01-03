@@ -1,124 +1,111 @@
-# GUI Reference & Customization Mastery
+# Customizing Menus (GUI.yml)
 
-The BeaconPlus GUI system is designed for maximum flexibility. You can redesign every menu, change every item, and control the visual flow of information. This document provides a deep, proactive guide for server owners to build the perfect interface.
+BeaconPlus allows you to completely redesign every menu in the plugin. You are not stuck with a hardcoded layout. You can move buttons, change their icons, add decorative glass, or even shrink the menu to a single row.
 
 ---
 
-## 1. The Layout Grid System
+## 1. How to Design a Menu (The Layout System)
 
-BeaconPlus uses a character-based grid to define inventory layouts.
+We use a "Draw it yourself" system. You literally draw the shape of the inventory using characters in the `gui.yml` file.
 
-### How it Works
-*   **Rows**: Each line in the `Layout` list in `gui.yml` represents one row of the inventory (9 slots).
-*   **Columns**: Each character in the line corresponds to one slot (1-9).
-*   **Mapping**: The plugin scans the `Items` section for a `Layout Key` that matches the character used in the grid.
+### The Possibilities
+*   **Make it compact**: Use 3 rows for a clean, simple look.
+*   **Make it grand**: Use 6 rows (Double Chest size) to fit tons of information.
+*   **The Catch**: You cannot create "Scrollable" menus or exceed 6 rows (54 slots), as that is a physical limit of the Minecraft client.
 
-### Grid Math
-*   Standard Minecraft inventories have rows of 9.
-*   If you provide 3 lines of layout, the inventory will be 27 slots (chest size).
-*   If you provide 6 lines, it will be 54 slots (double chest).
+### Visual Example
+In `gui.yml`, you will see a `Layout` section. Each character represents one slot.
 
-### Proactive Design Tip:
-Use "Filler" items (like glass panes) to create clean layouts. By using characters like `G` and mapping them to a simple glass pane, you can "bridge" the gaps between functional buttons.
-
-**YAML Example**:
 ```yaml
 Menus:
   Beacon:
     Layout:
-      - GGGGGGGGG
-      - G  B  B G  # Two effects separated by space
-      - GGGGGGGGG
+      - "         "  # Row 1: Empty air (Space character)
+      - " GGGGGGG "  # Row 2: 'G' (Glass Panes) bordering the middle
+      - " G  B  G "  # Row 3: 'B' (The Beacon Effect button) in the center
+      - " GGGGGGG "  # Row 4: Border
+      - "         "  # Row 5: Air
+```
+*In this example, the menu is 5 rows tall, with a glass box floating in the middle.*
+
+---
+
+## 2. Slot Configuration Types
+
+Each character (like `B`, `A`, `G`) is linked to a specific function in the `Items` section.
+
+### Core Functions
+*   **`B` Effect Icon**: Displays the current effect's status (Level, Duration).
+*   **`A` Toggle Switch**: Toggles the effect ON or OFF.
+*   **`S` Settings**: Opens the "Beacon Settings" sub-menu.
+*   **`V` Access List**: Opens the Whitelist/Blacklist manager.
+*   **`J` Back Button**: Returns to the previous screen.
+
+### Upgrade Functions
+These appear in the "Upgrade Effect" menu.
+
+*   **`E` XP Upgrade**: Purchase using Vanilla XP Levels.
+*   **`D` Money Upgrade**: Purchase using Server Economy (Vault).
+*   **`F` Item Upgrade**: Purchase using Items.
+*   **`O` Mode Selector**: Switch between effect modes.
+
+### Access List Functions
+These appear in the Whitelist/Blacklist manager.
+
+*   **`N` Add Player**: Prompts to type a player name to add.
+*   **`Y` Add Team**: Prompts to add a Party/Team.
+*   **`W` Mode Toggle**: Switches list between "Whitelist" and "Blacklist".
+*   **`Z` The Entry**: Represents a person on the list.
+
+---
+
+## 3. Customizing Button Looks
+
+For every button, you can change the Material, Name, and Lore. You can even make them look different based on the situation (Conditions).
+
+### Example: A Toggle Switch (`A`)
+You want the button to look like a **Lime Dye** when On, and **Gray Dye** when Off.
+
+```yaml
+Items:
+  A: # The Key used in the layout
+    Type: LIME_DYE
+    Name: "&a&lENABLED"
+    Lore:
+      - "&7Click to disable"
+    
+    # "The Catch": What if it's currently OFF?
+    # We use specific "States" to handle this.
+    States:
+      Unchecked: # State name for "OFF"
+        Type: GRAY_DYE
+        Name: "&c&lDISABLED"
+        Lore:
+          - "&7Click to enable"
 ```
 
----
-
-## 2. Menu Transitions & Visual Flow
-
-Transitions add flavor but can impact the player experience.
-
-### Animation Modes
-*   **`SLIDE`**: Items move from one side to the other.
-*   **`DISSOLVE`**: Items are replaced in a "pixelated" pattern.
-*   **`EXPAND`**: Items grow from the center.
-*   **`RANDOM`**: Picks one of the above.
-
-### Performance Precautions:
-*   **Client Lag**: Players with very old computers or slow internet might experience "flickering" during complex transitions (`DISSOLVE`).
-*   **Server Processing**: Transitions are handled by the plugin's internal GUI manager. While highly optimized, opening a 54-slot menu with a `RANDOM` animation every single second (by many players) adds a small overhead.
-*   **Recommended**: Keep transitions `Enabled: true` for a premium feel, but use `Animation: SLIDE` or `EXPAND` for the best balance of looks and performance.
+### Available States
+*   **`Unchecked`**: Used for Toggle buttons when they are OFF.
+*   **`Disabled`**: Used for Upgrade buttons when the player **cannot afford** the cost.
+    *   *Possibility*: Use `BARRIER` item to clearly show they can't buy it yet.
+*   **`Completed`**: Used for Upgrade buttons when the effect is already Max Level.
 
 ---
 
-## 3. The Functional Key Lexicon
+## 4. Placeholders (Showing Data)
 
-These keys in `gui.yml -> Items` are "Magic". They are hardcoded to specific functions.
+You can use these placeholders in the **Name** or **Lore** of any item to display dynamic info.
 
-| Key | Menu | Core Function |
-| :--- | :--- | :--- |
-| `B` | Beacon | **The Effect Item**. Displays the current level and status of a registered effect. |
-| `A` | Upgrade | **Activate/Toggle**. The main button to turn an effect level ON or OFF. |
-| `E` | Upgrade | **Level Upgrade**. Standard button to purchase the next tier using Vanilla Levels. |
-| `D` | Upgrade | **Vault Upgrade**. Purchase button for Money. |
-| `F` | Upgrade | **Item Upgrade**. Purchase button for specialized items (e.g. Emeralds). |
-| `O` | Upgrade | **Mode Selection**. Opens the menu to choose between modes in a tier. |
-| `M` | Modes | **Mode Entry**. Individual buttons for each selectable mode. |
-| `S` | Beacon | **Settings**. Shortcut to the Beacon Settings sub-menu. |
-| `L` | Beacon | **Language**. Shortcut to choose a different UI language. |
-| `V` | Beacon | **Access List**. Opens the Whitelist/Blacklist manager. |
-| `Z` | Access | **List Entry**. Displays a player or team on the list for removal. |
-| `W` | Access | **Mode Toggle**. Switches between Whitelist and Blacklist. |
-| `N` / `Y` | Access | **Add Player / Add Team**. Triggers the input prompts for additions. |
-| `J` | All | **Back**. Returns to the parent menu. |
-| `I` / `P` | Pageable | **Navigation**. Next Page / Previous Page buttons. |
+### General Info
+*   `{player}`: The name of the player looking at the menu.
+*   `{beacon_power}`: The amount of "Pyramid Power" this beacon has.
+*   `{beacon_range}`: The current radius (e.g., "50 blocks").
 
----
+### In Upgrade Menus
+*   `{effect_level}`: The current level (e.g., "Speed I").
+*   `{next_level}`: The level they are buying content (e.g., "Speed II").
+*   `{cost}`: How much the upgrade costs.
+*   `{balance}`: The player's current money/items.
 
-## 4. Multi-State Item Configuration
-
-Many functional items change their look based on the beacon's state.
-
-*   **`Activated` / `Deactivated`**: For `B` and `A` keys.
-*   **`Enabled` / `Disabled`**: For purchase buttons (based on if the player has enough currency).
-*   **`Level Too Low`**: Shown if a player tries to activate a tier they haven't bought yet.
-*   **`Player` / `Team` / `Empty`**: For the access list entries.
-
-**Proactive Advice**: Always ensure your `Deactivated` or `Disabled` states are visually distinct (e.g., using `GRAY_DYE` instead of `LIME_DYE`) so players understand why a click might not be working.
-
----
-
-## 5. Exhaustive Placeholder Lexicon
-
-Placeholders can be used in Title, Name, or Lore.
-
-### Global & Player Context
-*   `{player}`: Name of the person looking at the GUI.
-*   `{language.name}`: Name of the currently selected language.
-
-### Beacon Context (Main Menu)
-*   `{beacon_title}`: The custom name of the beacon.
-*   `{beacon_power}`: Total power generated by the pyramid.
-*   `{beacon_free_power}`: Power remaining after subtracting active costs.
-*   `{beacon_used_power}`: Total power consumed by active effects.
-*   `{beacon_range}`: The effective radius in blocks.
-*   `{power_source_list}`: A formatted list of blocks and their power contributions.
-
-### Effect & Level Context (Upgrade/Mode Menus)
-*   `{effect_name}`: Display name of the effect being viewed.
-*   `{effect_description}`: General effect description.
-*   `{effect_level}`: The highest level the player has reached.
-*   `{effect_selected_level}`: The level currently toggled active.
-*   `{effect_max_tier}`: Maximum possible level for this effect.
-*   `{level_description}`: The specific description of the level tier.
-*   `{level_power_consumption}`: How much power this level costs to run.
-*   `{upgrade_cost_list}`: Formatted breakdown of requirements for the next level.
-*   `{not_affected_reason_list}`: If a player isn't receiving the effect, this lists why (e.g. "No Permission", "Not Whitelisted").
-
-### Access List Context
-*   `{access_list_mode}`: "Whitelist" or "Blacklist".
-*   `{access_entry_name}`: Name of the entry being displayed.
-*   `{access_entry_type}`: "Player" or "Team".
-*   `{access_entry_provider}`: The source (e.g. WorldGuard, Factions).
-
-
-
+### In Access Lists
+*   `{target_name}`: The name of the person on the whitelist card.
