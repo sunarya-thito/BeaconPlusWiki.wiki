@@ -83,3 +83,4 @@ If you have a VIP rank, you might want to give them exclusive access to certain 
 Most permission plugins (LuckPerms, EssentialsGroupManager) allow for inheritance. If you grant `beaconplus.admin`, the player will implicitly have access to all sub-nodes like `beaconplus.command.reload` unless explicitly negated.
 
 
+

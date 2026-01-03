@@ -79,3 +79,4 @@ If the plugin prints "Failed to connect to MySQL server", check these proactivel
 *   **Hikari Pool**: For SQL backends, BeaconPlus uses HikariCP for high-performance connection pooling. Do not try to manually adjust these settings in the Java code unless you are an experienced developer.
 
 
+

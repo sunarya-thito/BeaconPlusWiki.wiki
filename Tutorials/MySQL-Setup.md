@@ -30,6 +30,7 @@ When using MySQL, changes made on one server (like upgrading an effect) will be 
 
 BeaconPlus handles this automatically via database polling. 
 
+
 > [!NOTE]
 > For instantaneous sync, ensure all servers are connected to same database and the `players_table` and `beacons_table` names match exactly.
 
@@ -45,5 +46,6 @@ If you are moving from `SQLITE` or `FILE` to `MYSQL`, you will currently need to
 - **Connection Refused**: Check your host, port, and ensure your MySQL server allows remote connections (if not on localhost).
 - **Access Denied**: Double-check your username and password.
 - **Table Creation Error**: Ensure the database user has `CREATE` permissions.
+
 
 

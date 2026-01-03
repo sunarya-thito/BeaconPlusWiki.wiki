@@ -38,7 +38,9 @@ The `Condition` block at the level level ensures that the effect is only applied
 ## Step 3: Global Restrictions (Optional)
 If you want the entire beacon to be VIP-only, you can add a condition to the main `beacon.yml` under `Beacon Effect Condition`.
 
+
 > [!TIP]
 > You can also use `HAS_PERMISSION` with `Negate: true` to create effects that *don't* apply to certain groups (e.g., preventing staff from getting accidental boosts).
+
 
 

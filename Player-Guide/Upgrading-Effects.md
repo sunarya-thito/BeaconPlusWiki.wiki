@@ -26,3 +26,4 @@ Upgrades can cost different types of currency depending on the effect:
 Check the description in the upgrade menu to see what you need!
 
 
+

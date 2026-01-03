@@ -22,6 +22,7 @@ When a BeaconPlus beacon activates, it performs a search for blocks beneath it t
 *   **`Ignore Beam In Nether`**:
     *   *Proactive Note*: Since the Nether has a bedrock ceiling, this flag allows beacons to function despite having no sky access.
 
+
 > [!CAUTION]
 > **Performance Precaution**: Setting `Max Scan Height` above 6 or 7 can lead to significant tick spikes whenever a pyramid is recalculated (such as when a block is placed or broken nearby). Most server owners should stick to 6.
 
@@ -134,5 +135,6 @@ Proactively managing how BeaconPlus sits alongside vanilla Minecraft.
 2.  **Tracking**: `Enable Beacon Tracking` is required for the `/beacon` list. If you have thousands of beacons, this tracking database can grow large over time.
 3.  **Area Types**: The `Beacon Area Type` (e.g., `CYLINDER` vs `SPHERE`) determines the math used for effect application. `INFINITE_CYLINDER` is the fastest because it ignores the Y-axis.
 4.  **Lookup Offline Players**: In the `Access List` section, keeping this `true` allows better user management but can cause minor delays if your server's connection to Mojang APIs is slow.
+
 
 

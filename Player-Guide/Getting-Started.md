@@ -27,3 +27,4 @@ Unlike normal beacons, enhanced beacons provide a wide range of powerful effects
 - [Access Control](-Access-Control)
 
 
+

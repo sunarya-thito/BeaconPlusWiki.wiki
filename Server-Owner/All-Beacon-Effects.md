@@ -19,6 +19,7 @@ Applies standard Minecraft potion effects to entities within range.
     *   `Icon`: (Boolean) Whether to show the effect icon in the player's HUD.
     *   `Remove On Leave`: (Boolean) If enabled, the effect is instantly stripped the moment the player leaves the beacon's area.
 
+
 > [!IMPORTANT]
 > **Precaution**: Setting a very long duration with `Remove On Leave: false` effectively gives players permanent buffs outside the beacon range until they expire or die. Use this cautiously for balance.
 
@@ -57,6 +58,7 @@ Creates a "Death Defy" zone where entities cannot be killed.
 *   **Parameters**:
     *   `Min Health`: The lowest health value an entity can drop to (e.g., `1.0` for half a heart).
     *   `Survival Chance`: (0.0 to 100.0) The probability that the "Saving Grace" will trigger on a fatal hit.
+
 > [!WARNING]
 > **Precaution**: `Survival Chance: 100` makes players effectively invincible. This can be exploited in PvP or for farming mobs without risk.
 
@@ -91,6 +93,7 @@ Attracts entities toward the beacon location.
 *   **Mechanics**: Calculates a vector from the entity to the beacon and applies a velocity pulse.
 *   **Parameters**:
     *   `Magnitude`: The "strength" of the pull. Positive values pull inward; negative values push entities away (Repulsion).
+
 > [!CAUTION]
 > **Precaution**: High magnitude values can cause entities to "glitch" through walls or trigger anti-cheat lag detections. Use low values (e.g., `0.1` to `0.5`) for smooth movement.
 
@@ -111,6 +114,7 @@ Forces the chunk(s) around the beacon to stay loaded even if no players are near
 *   **Parameters**:
     *   `Single Chunk`: (Boolean) If true, only the chunk containing the beacon is kept.
     *   `Load Chunk`: (Boolean) If the chunk is currently unloaded when the beacon activates, force it to load.
+
 > [!IMPORTANT]
 > **Precaution**: Keeping many chunks loaded on a low-RAM server will lead to server crashes or extreme TPS drops. Use this only for specialized "Admin" beacons or very high-cost player upgrades.
 
@@ -219,6 +223,7 @@ Runs a server command relative to the entities in range.
     *   `{uuid}` - Entity UUID.
     *   `{world}`, `{x}`, `{y}`, `{z}` - Entity location.
     *   `{beacon_x}`, `{beacon_y}`, `{beacon_z}` - Beacon location.
+
 > [!CAUTION]
 > **Security Precaution**: NEVER use `{player}` in a command that grants permissions or OP status unless the logic is strictly controlled. A malicious player could figure out a way to trigger the command prematurely.
 
@@ -275,5 +280,6 @@ Extends the beacon's own stats.
 - Type: EXTRA_RANGE
   Amount: 20 # Adds 20 blocks to the calculated radius
 ```
+
 
 

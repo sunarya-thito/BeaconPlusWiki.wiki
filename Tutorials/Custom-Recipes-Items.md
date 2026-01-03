@@ -47,7 +47,9 @@ Beacon Item:
 If you don't want crafting, you can give players custom beacons directly:
 `# /beaconplus give <player> [amount]`
 
+
 > [!NOTE]
 > By default, any beacon placed will be treated as a BeaconPlus beacon if `Disable Vanilla` is set to `true` in `beacon.yml`.
+
 
 

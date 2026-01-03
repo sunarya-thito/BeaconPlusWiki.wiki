@@ -41,3 +41,4 @@ If a level uses `Modes`, it adds these keys:
 - **Optimization**: Use `Condition` blocks to prevent complex effects (like `MAGNET`) from checking every single entity if you only care about `CREEPERS`.
 
 
+
