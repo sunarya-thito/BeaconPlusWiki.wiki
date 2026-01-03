@@ -46,3 +46,4 @@ If you are moving from `SQLITE` or `FILE` to `MYSQL`, you will currently need to
 - **Access Denied**: Double-check your username and password.
 - **Table Creation Error**: Ensure the database user has `CREATE` permissions.
 
+

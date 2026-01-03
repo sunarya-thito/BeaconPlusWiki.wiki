@@ -10,3 +10,4 @@ Use the sidebar on the right to navigate through the detailed documentation and 
 - **[Player Guide](Getting-Started)**: Instructions for players to manage their beacons in-game.
 - **[Developer Documentation](API-Basics)**: API references for extending functionality.
 
+

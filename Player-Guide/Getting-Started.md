@@ -26,3 +26,4 @@ Unlike normal beacons, enhanced beacons provide a wide range of powerful effects
 - [Upgrading Effects](-Upgrading-Effects)
 - [Access Control](-Access-Control)
 
+

@@ -61,3 +61,4 @@ During your first setup, decide your primary economy.
 
 *Note: You can change this at any time, but doing so after players have started upgrading might cause confusion if costs shift from one currency to another.*
 
+

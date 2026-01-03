@@ -21,3 +21,4 @@ To remove someone from the list, simply click on their head/icon in the Access L
 > [!TIP]
 > Use the Whitelist if you want your beacon to be private for you and your friends. Use the Blacklist if you want to share your beacon with everyone but exclude certain people.
 
+

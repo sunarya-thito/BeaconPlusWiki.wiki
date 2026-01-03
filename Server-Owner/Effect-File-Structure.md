@@ -40,3 +40,4 @@ If a level uses `Modes`, it adds these keys:
 - **Legacy Compatibility**: If you omit `Modes`, the `Effects` list is automatically wrapped into a single mode named `default`.
 - **Optimization**: Use `Condition` blocks to prevent complex effects (like `MAGNET`) from checking every single entity if you only care about `CREEPERS`.
 
+

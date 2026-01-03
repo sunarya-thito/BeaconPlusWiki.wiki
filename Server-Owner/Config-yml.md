@@ -100,3 +100,4 @@ Animations:
 *   **"What happens if a world isn't in World Aliases?"**: The plugin will just use the raw folder name. It won't crash or cause errors.
 *   **"Is migration required?"**: No. If you are starting a fresh server, set `Legacy Conversion.Enable: false` to save a tiny amount of startup time.
 
+

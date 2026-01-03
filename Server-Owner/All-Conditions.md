@@ -177,3 +177,4 @@ Conditions can also target the beacon's unique Whitelist/Blacklist.
 3.  **Permissions**: Permissions are the most efficient way to handle player tiers. If you have "VIP Effects", use `HAS_PERMISSION` as the very first condition in an `AND_LOGIC` block to "short-circuit" the check for regular players.
 4.  **Inventory Scans**: Avoid using `HAS_ITEM` for effects that tick every second (like standard Potion effects) if you have many players. It forces the server to iterate through 36+ inventory slots every tick.
 
+

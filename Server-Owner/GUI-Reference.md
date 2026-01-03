@@ -120,3 +120,4 @@ Placeholders can be used in Title, Name, or Lore.
 *   `{access_entry_type}`: "Player" or "Team".
 *   `{access_entry_provider}`: The source (e.g. WorldGuard, Factions).
 
+
