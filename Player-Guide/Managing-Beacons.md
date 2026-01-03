@@ -25,3 +25,4 @@ Beacons require power to run effects.
 
 > [!NOTE]
 > Some effects consume power. If you activate too many effects, you might exceed your beacon's power limit and some effects will stop working.
+

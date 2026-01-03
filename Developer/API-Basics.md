@@ -75,5 +75,6 @@ api.submit(() -> {
 ---
 
 ## Next Steps
-- [Custom Effects](2.%20Custom-Effects.md)
-- [Team Providers](3.%20Team-Providers.md)
+- [Custom Effects](-Custom-Effects)
+- [Team Providers](-Team-Providers)
+

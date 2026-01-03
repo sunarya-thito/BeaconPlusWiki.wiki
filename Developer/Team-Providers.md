@@ -87,3 +87,4 @@ public void onEnable() {
     BeaconAPI.getAPI().registerTeamProvider(new MyTeamProvider());
 }
 ```
+

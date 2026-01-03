@@ -99,3 +99,4 @@ Animations:
 *   **"Can I use multiple economies for one upgrade?"**: No, an individual Level upgrade must be purchased with one currency type (e.g., just Emeralds). However, different effects or tiers can use different currencies.
 *   **"What happens if a world isn't in World Aliases?"**: The plugin will just use the raw folder name. It won't crash or cause errors.
 *   **"Is migration required?"**: No. If you are starting a fresh server, set `Legacy Conversion.Enable: false` to save a tiny amount of startup time.
+

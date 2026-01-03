@@ -61,3 +61,4 @@ You can also require specific items for an upgrade:
 
 > [!IMPORTANT]
 > If a beacon loses power (e.g. someone breaks a pyramid block), effects that exceed the current power might be disabled until power is restored.
+

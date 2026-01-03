@@ -134,3 +134,4 @@ Proactively managing how BeaconPlus sits alongside vanilla Minecraft.
 2.  **Tracking**: `Enable Beacon Tracking` is required for the `/beacon` list. If you have thousands of beacons, this tracking database can grow large over time.
 3.  **Area Types**: The `Beacon Area Type` (e.g., `CYLINDER` vs `SPHERE`) determines the math used for effect application. `INFINITE_CYLINDER` is the fastest because it ignores the Y-axis.
 4.  **Lookup Offline Players**: In the `Access List` section, keeping this `true` allows better user management but can cause minor delays if your server's connection to Mojang APIs is slow.
+

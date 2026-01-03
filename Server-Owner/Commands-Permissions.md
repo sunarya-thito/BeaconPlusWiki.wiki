@@ -29,7 +29,7 @@ These commands allow you to bypass standard pyramid logic temporarily.
 
 ### Utility & Data
 *   **`/bp give <player> [amount]`**: Gives the specialized BeaconPlus item to a player.
-*   **`/bp migrate`**: Manually triggers the storage migration sequence (see the [Storage Guide](9.%20Storage-Backend.md) for precautions).
+*   **`/bp migrate`**: Manually triggers the storage migration sequence (see the [Storage Guide](-Storage-Backend) for precautions).
 
 ---
 
@@ -76,8 +76,9 @@ We recommend granting the following nodes to your default player group:
 - `beaconplus.upgrade`
 
 ### Recommended VIP Group
-If you have a VIP rank, you might want to give them exclusive access to certain effects using the `HAS_PERMISSION` condition in the [Effect Files](8.%20Effect-File-Structure.md).
+If you have a VIP rank, you might want to give them exclusive access to certain effects using the `HAS_PERMISSION` condition in the [Effect Files](-Effect-File-Structure).
 - *Proactive Logic*: Give VIPs the `beaconplus.effect.fly` permission node, and then in `flying.yml`, add a condition that checks for that node. This is much more efficient than using separate beacon items!
 
 ### Inheritance Note
 Most permission plugins (LuckPerms, EssentialsGroupManager) allow for inheritance. If you grant `beaconplus.admin`, the player will implicitly have access to all sub-nodes like `beaconplus.command.reload` unless explicitly negated.
+

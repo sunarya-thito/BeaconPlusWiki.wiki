@@ -24,3 +24,4 @@ Upgrades can cost different types of currency depending on the effect:
 - **Items**: Specific items (like Emeralds).
 
 Check the description in the upgrade menu to see what you need!
+

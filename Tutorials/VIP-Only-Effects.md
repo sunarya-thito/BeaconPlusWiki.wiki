@@ -40,3 +40,4 @@ If you want the entire beacon to be VIP-only, you can add a condition to the mai
 
 > [!TIP]
 > You can also use `HAS_PERMISSION` with `Negate: true` to create effects that *don't* apply to certain groups (e.g., preventing staff from getting accidental boosts).
+

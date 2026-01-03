@@ -275,3 +275,4 @@ Extends the beacon's own stats.
 - Type: EXTRA_RANGE
   Amount: 20 # Adds 20 blocks to the calculated radius
 ```
+

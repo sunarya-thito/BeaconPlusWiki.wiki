@@ -77,3 +77,4 @@ If the plugin prints "Failed to connect to MySQL server", check these proactivel
 *   **Avoid VOID**: Setting any storage to `VOID` means data is only kept in RAM while the server is up. **ALL PROGRESS WILL BE LOST ON RESTART.** Only use this for temporary "Event" servers.
 *   **Cleanup**: If you use `FILE` storage and have many players who haven't logged in for years, you can safely delete their `.yml` files from the `Players` directory to save disk space.
 *   **Hikari Pool**: For SQL backends, BeaconPlus uses HikariCP for high-performance connection pooling. Do not try to manually adjust these settings in the Java code unless you are an experienced developer.
+

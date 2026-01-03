@@ -30,7 +30,7 @@ Before installing, ensure your server meets these requirements:
     *   `storage.yml`: Data backend settings.
     *   `effects/`: Individual effect files.
     *   `languages/`: Translation files.
-4.  **Configuration**: Open the generated files and adjust settings to your liking. (See the [Configuration Guide](3.%20Config-yml.md) for details).
+4.  **Configuration**: Open the generated files and adjust settings to your liking. (See the [Configuration Guide](-Config-yml) for details).
 5.  **Reload**: Run `/beaconplus reload` to apply any changes.
 
 ---
@@ -60,3 +60,4 @@ During your first setup, decide your primary economy.
 *   If you want a **Premium** feel: Use `PlayerPoints`.
 
 *Note: You can change this at any time, but doing so after players have started upgrading might cause confusion if costs shift from one currency to another.*
+
