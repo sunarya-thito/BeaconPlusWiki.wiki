@@ -827,9 +827,6 @@ Defines the technical implementation for rendering the glow.
 *   **AUTO**: The system detects the server version and selects the most appropriate method.
 *   **BLOCK_DISPLAY**: Utilizes `BlockDisplay` entities (Available in Minecraft 1.19.4+). This method provides a sharp, stable outline.
 *   **SHULKER**: Utilizes legacy invisible Shulker entities riding the target. This is a workaround for older versions (1.9 - 1.12).
-*   **PARTICLES**: Emits a cloud of particles around the entity.
-    *   **Particle**: (String) The particle type (default: `GLOW`).
-    *   **Amount**: (Integer) The number of particles per tick (default: `5`).
 
 ### Behavioral Constraints & Edge Cases
 *   **Client Settings**: Players can disable the "Glowing" effect in their Minecraft client accessibility settings. The beacon cannot override this preference.
@@ -850,15 +847,6 @@ Configures a high-fidelity outline using Block Displays.
 ```yaml
 - Type: GLOW
   Method: BLOCK_DISPLAY
-```
-
-**Example C: Sparkles**
-Configures a particle aura instead of a glowing outline.
-```yaml
-- Type: GLOW
-  Method: PARTICLES
-  Particle: COMPOSTER
-  Amount: 10
 ```
 
 ---
