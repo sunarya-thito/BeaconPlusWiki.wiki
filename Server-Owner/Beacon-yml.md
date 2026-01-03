@@ -136,5 +136,90 @@ Proactively managing how BeaconPlus sits alongside vanilla Minecraft.
 3.  **Area Types**: The `Beacon Area Type` (e.g., `CYLINDER` vs `SPHERE`) determines the math used for effect application. `INFINITE_CYLINDER` is the fastest because it ignores the Y-axis.
 4.  **Lookup Offline Players**: In the `Access List` section, keeping this `true` allows better user management but can cause minor delays if your server's connection to Mojang APIs is slow.
 
+---
+
+## 7. Configuration Blueprint
+Copy this template to your `beacon.yml`.
+
+```yaml
+# ==========================================
+# BEACON MECHANICS CONFIGURATION BLUEPRINT
+# ==========================================
+
+# ----------------------------------------
+# 1. SCANNING MECHANICS
+# ----------------------------------------
+# How many layers below the beacon to check?
+Max Scan Height: 6
+
+# Logic Flags
+Perfect Pyramid Structure: true   # If true, layers must be full to count
+Beam Through Sky: true            # If true, needs sky access
+Ignore Beam In Nether: true       # Allow beacons under the nether roof
+
+# ----------------------------------------
+# 2. RANGE CALCULATOR
+# ----------------------------------------
+Range Calculator:
+  # Power Source Strategy:
+  # REMAINING_POWER (Budget) or TOTAL_POWER (Raw)
+  Power Source: REMAINING_POWER
+  
+  # Mode: PERCENTILE, EXPONENTIAL, CLASSIFIED
+  Mode: EXPONENTIAL
+
+  # [PERCENTILE] Radius = Power * (Percentage / 100)
+  Percentile:
+    Min Range: 0
+    Percentage: 100
+    Max Range: 500
+
+  # [EXPONENTIAL] Radius = Power ^ Exponent
+  Exponential:
+    Min Range: 0
+    Exponent: 0.9
+    Max Range: 500
+    
+  # [CLASSIFIED] Fixed range per power level
+  Classified:
+    '0': 10
+    '100': 50
+
+# ----------------------------------------
+# 3. POWER SOURCES
+# ----------------------------------------
+# Block Material : Power Value provided
+Power Sources:
+  IRON_BLOCK: 1
+  GOLD_BLOCK: 2
+  DIAMOND_BLOCK: 4
+  EMERALD_BLOCK: 5
+  NETHERITE_BLOCK: 20
+
+# ----------------------------------------
+# 4. BEACON ITEM SETTINGS
+# ----------------------------------------
+Beacon Item:
+  Auto Pick Up: true
+  Cancel If Inventory Full: true
+  Creative No Dupe: true
+
+  # Custom Item Look
+  Display:
+    type: BEACON
+    meta:
+      display-name: "&a{beacon_title}"
+      lore:
+        - "&7A powerful beacon."
+
+# ----------------------------------------
+# 5. VANILLA OVERRIDES
+# ----------------------------------------
+Vanilla Beacon Item:
+  Disable Vanilla: false   # Replaces vanilla GUI
+  Disable Recipe: false    # Removes vanilla crafting recipe
+```
+
+
 
 

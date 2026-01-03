@@ -311,3 +311,62 @@ Allows access via either permission or physical token.
         meta:
           display-name: "&bVIP Trial Token"
 ```
+
+---
+
+## **Configuration Blueprint**
+Here are copy-paste templates for common conditions.
+
+### **Permission Check**
+```yaml
+Condition:
+  Type: HAS_PERMISSION
+  # The permission node required
+  Permission: "beaconplus.vip"
+  # Set to true to REJECT players with this permission
+  Negate: false
+```
+
+### **Item Requirement (Key)**
+```yaml
+Condition:
+  Type: IS_HOLDING
+  Item:
+    type: TRIPWIRE_HOOK
+    meta:
+      display-name: "&6Beacon Key"
+      lore:
+        - "&7Hold this to use!"
+```
+
+### **Type Filter (Mobs)**
+```yaml
+Condition:
+  Type: TYPE_FILTER
+  # Target logic
+  Filter: "MONSTER and !CREEPER"
+```
+
+### **World Restriction**
+```yaml
+Condition:
+  Type: WORLD_WHITELIST
+  World List:
+    - "world"
+    - "world_nether"
+```
+
+### **Complex Logic (AND Group)**
+```yaml
+Condition:
+  Type: AND_LOGIC
+  Conditions:
+    # 1. Must be VIP
+    - Type: HAS_PERMISSION
+      Permission: "rank.vip"
+    # 2. Must hold Token
+    - Type: IS_HOLDING
+      Item:
+        type: EMERALD
+```
+```

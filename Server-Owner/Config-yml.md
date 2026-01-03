@@ -97,4 +97,89 @@ Animations:
 
 *   **"Can I combine economies for one upgrade?"**: No. A single upgrade level must cost one specific currency (e.g., only Money or only Levels).
 *   **"What if I don't set a World Alias?"**: The plugin will just display the original folder name. It won't cause any errors.
-*   **"Do I need to enable migration?"**: No. If this is a new server installation, set `Legacy Conversion.Enable: false` for a slightly faster startup.
+
+---
+
+
+---
+
+## 6. Configuration Blueprint
+Copy this template to your `config.yml`.
+
+```yaml
+# ==========================================
+# BEACONPLUS MAIN CONFIGURATION BLUEPRINT
+# ==========================================
+
+# ----------------------------------------
+# 1. ECONOMY SETTINGS
+# ----------------------------------------
+Economy:
+  # [Money] Requires Vault + Economy Plugin
+  Vault:
+    # Note: Enable key not used; auto-detects
+    Currency: "$"
+    Display Name: "Money"
+    Format: "{economy_currency}{amount}"
+
+  # [Points] Requires PlayerPoints
+  PlayerPoints:
+    Currency: "Points"
+    Display Name: "Points"
+    Format: "{amount} {economy_currency}"
+
+  # [Experience] Vanilla XP Levels
+  Level:
+    Currency: "Levels"
+    Display Name: "XP Levels"
+    Format: "{amount} {economy_currency}"
+
+  # [Custom Items]
+  Item:
+    # Define custom currencies here
+    Emerald:
+      Currency: "Emerald"
+      Display Name: "&aEmeralds"
+      Format: "{amount} {economy_currency}"
+      Item:
+        type: EMERALD
+
+# ----------------------------------------
+# 2. WORLD SETTINGS
+# ----------------------------------------
+# Give worlds nicer names in menus
+World Alias:
+  world: "Overworld"
+  world_nether: "The Nether Dimension"
+  world_the_end: "The End Dimension"
+
+# ----------------------------------------
+# 3. MENU ANIMATIONS
+# ----------------------------------------
+Animation:
+  # Blocks used for the 'Slide' background
+  Slide:
+    Cover 1:
+      type: PURPLE_STAINED_GLASS_PANE
+      meta:
+        display-name: " "
+    Cover 2:
+      type: MAGENTA_STAINED_GLASS_PANE
+      meta:
+        display-name: " "
+  
+  # Blocks used for 'Dissolve'
+  Dissolve:
+    Cover 1:
+      type: PURPLE_STAINED_GLASS_PANE
+    Cover 2:
+      type: MAGENTA_STAINED_GLASS_PANE
+
+# ----------------------------------------
+# 4. SYSTEM SETTINGS
+# ----------------------------------------
+# Default language if player hasn't chosen one
+Default Language: "en_us"
+```
+
+

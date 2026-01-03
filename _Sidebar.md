@@ -45,6 +45,7 @@
   - [Important Steps](Config-yml#important-steps)
 - [4. Menu Animations](Config-yml#4-menu-animations)
 - [5. Frequently Asked Questions](Config-yml#5-frequently-asked-questions)
+- [6. Configuration Blueprint](Config-yml#6-configuration-blueprint)
 </details>
 
 <details>
@@ -63,6 +64,7 @@
   - [Custom Recipes](Beacon-yml#custom-recipes)
 - [5. Vanilla Integration & Overrides](Beacon-yml#5-vanilla-integration--overrides)
 - [6. Proactive Performance Precautions](Beacon-yml#6-proactive-performance-precautions)
+- [7. Configuration Blueprint](Beacon-yml#7-configuration-blueprint)
 </details>
 
 <details>
@@ -82,7 +84,9 @@
   - [General Info](GUI-Reference#general-info)
   - [In Upgrade Menus](GUI-Reference#in-upgrade-menus)
   - [In Access Lists](GUI-Reference#in-access-lists)
+- [5. Configuration Blueprint](GUI-Reference#5-configuration-blueprint)
 </details>
+
 
 <details>
 <summary><a href="All-Beacon-Effects">All Beacon Effects</a></summary>
@@ -226,6 +230,12 @@
   - [AND_LOGIC](All-Conditions#and_logic)
   - [OR_LOGIC](All-Conditions#or_logic)
   - [Configuration Examples](All-Conditions#configuration-examples)
+- [Configuration Blueprint](All-Conditions#configuration-blueprint)
+  - [Permission Check](All-Conditions#permission-check)
+  - [Item Requirement](All-Conditions#item-requirement-key)
+  - [Type Filter](All-Conditions#type-filter-mobs)
+  - [World Restriction](All-Conditions#world-restriction)
+  - [Complex Logic](All-Conditions#complex-logic-and-group)
 </details>
 
 <details>
@@ -240,7 +250,8 @@
 - [4. Modes vs. Effects](Effect-File-Structure#4-modes-vs-effects)
   - [Simple Mode](Effect-File-Structure#a-simple-mode-standard)
   - [Advanced Modes](Effect-File-Structure#b-advanced-modes-selectable)
-- [5. Example Configuration](Effect-File-Structure#5-example-exhaustive-configuration)
+    - [5. Configuration Blueprint](Effect-File-Structure#5-configuration-blueprint)
+  - [6. Complete File Example](Effect-File-Structure#6-complete-file-example)
 </details>
 
 <details>
@@ -254,6 +265,7 @@
 - [2. Recommended Setups](Storage-Backend#2-recommended-setups)
 - [3. Safe Migration Guide](Storage-Backend#3-safe-migration-guide)
 - [4. Troubleshooting MySQL](Storage-Backend#4-troubleshooting-mysql)
+- [5. Configuration Blueprint](Storage-Backend#5-configuration-blueprint)
 </details>
 
 ### Tutorials

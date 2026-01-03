@@ -109,3 +109,102 @@ You can use these placeholders in the **Name** or **Lore** of any item to displa
 
 ### In Access Lists
 *   `{target_name}`: The name of the person on the whitelist card.
+
+---
+
+
+---
+
+## 5. Configuration Blueprint
+Copy this template to your `gui.yml`.
+
+```yaml
+# ==========================================
+# MENU LAYOUT CONFIGURATION BLUEPRINT
+# ==========================================
+
+Menus:
+  # ----------------------------------------
+  # MAIN BEACON MENU
+  # ----------------------------------------
+  Beacon:
+    Title: "&1{beacon_title}"
+    
+    # Transitions (Slide, Dissolve, etc.)
+    Transition:
+      Enable: true
+      Animation: RANDOM
+      
+    # Layout Grid matches Items below
+    Layout:
+      - GGGGGGGGG
+      - HGBBBBBGH
+      - HPBBBBBIH # P=Prev, I=Next, B=Upgrade Button
+      - HGBBBBBGH
+      - GGGVKLGGG
+    
+  # ----------------------------------------
+  # UPGRADE CONFIRMATION MENU
+  # ----------------------------------------
+  Upgrade:
+    Title: "&1Upgrade - {effect_name}"
+    Layout:
+      - GGGGGGGGG
+      - HGD E FGH # D=Money, E=XP, F=Items
+      - GGGCAOJGG # J=Back
+      
+# ==========================================
+# ITEM DEFINITIONS
+# ==========================================
+Items:
+  # ----------------------------------------
+  # SPECIAL FUNCTION ITEMS
+  # ----------------------------------------
+  # These items have specific logic.
+  # "Layout Key" binds them to the character in the Layout above.
+  
+  Back:
+    Layout Key: J
+    Display:
+      type: ARROW
+      meta:
+        display-name: "&eBack"
+
+  Upgrade Button:
+    # Upgrade Cost Buttons
+    Economy:
+      Vault:
+        Layout Key: D
+        Display: # Can afford
+          type: PAPER
+          meta:
+            display-name: "&aUpgrade with Money"
+        Disabled: # Cannot afford
+          type: PAPER
+          meta:
+            display-name: "&cNot enough money"
+            
+      Level:
+        Layout Key: E
+        Display:
+          type: EXPERIENCE_BOTTLE
+          meta:
+            display-name: "&aUpgrade with XP"
+            
+  # ----------------------------------------
+  # DECORATIVE & STATIC ITEMS
+  # ----------------------------------------
+  # "Other Items" maps characters that don't need complex logic.
+  Other Items:
+    G: 
+      Display:
+        type: BLACK_STAINED_GLASS_PANE
+        meta:
+          display-name: " "
+    H:
+      Display:
+        type: PURPLE_STAINED_GLASS_PANE
+        meta:
+           display-name: " "
+```
+

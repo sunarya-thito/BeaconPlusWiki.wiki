@@ -111,32 +111,90 @@ Modes:
 
 ---
 
-## **5. Example: Exhaustive Configuration**
-This standard "Furnace" level demonstrates all major features working together.
+
+---
+
+## **5. Configuration Blueprint**
+Copy this template to create new effects. Every field is explained in the comments.
 
 ```yaml
-  - Description: "&7Super Furnace I"
-    Power Consumption: 10
+# ==========================================
+# BEACONPLUS EFFECT CONFIGURATION BLUEPRINT
+# ==========================================
+
+# [Required] The name shown in the GUI. Supports color codes (&).
+Display Name: "&bEffect Name"
+
+# [Optional] The lore description in the GUI.
+Description:
+  - "&7Description Line 1"
+  - "&7Description Line 2"
+
+# [Optional] Set to false to hide this effect entirely.
+Enabled: true
+
+# [Required] The icon used in the main menu.
+Item:
+  type: DIAMOND_SWORD
+  meta:
+    display-name: "&bEffect Name"
+    item-flags:
+      - HIDE_ATTRIBUTES
+
+# [Required] The list of upgrade levels (Tiers).
+Levels:
+
+  # ----------------------------------------
+  # LEVEL 1 configuration
+  # ----------------------------------------
+  - Description: "&7Level I"  # Shown on the icon for this level
+    Power Consumption: 10     # How much beacon power this uses
     
-    # COST SYSTEM
+    # [Optional] Cost to UNLOCK this level
     Cost:
-      Vault: 1000.0
-      Exp: 5
-      Emerald: 10  # Custom Economy
-      
-    # PURCHASE REQUIREMENT
+      vault: 1000.0   # Money
+      exp: 5          # XP Levels
+      # item: ...     # Physical items (see Item Config)
+
+    # [Optional] Requirements to ACTIVATE the effect (e.g. must be night time)
+    Condition:
+      Type: WORLD_WHITELIST
+      World List:
+        - "world"
+    
+    # [Optional] Requirements to BUY this level (e.g. permission)
     Upgrade Condition:
       Type: HAS_PERMISSION
-      Permission: "beaconplus.furnace.1"
-      
-    # ACTIVATION REQUIREMENT (Must have 10+ Power)
-    Condition:
-      Type: POWER_REQUIREMENT
-      Minimum: 10
-      
-    # LOGIC
+      Permission: "beaconplus.effect.1"
+
+    # [Standard Mode] The logic to run
     Effects:
-      - Type: FURNACE_BOOST
-        Speed Up Time: 20  # Ticks to remove
-        Fuel Speed Up Time: 5
+      - Type: POTION_EFFECT
+        Effect: SPEED
+        Amplifier: 0  # Speed I
+
+  # ----------------------------------------
+  # LEVEL 2 (Advanced Mode Example)
+  # ----------------------------------------
+  - Description: "&bLevel II"
+    Power Consumption: 30
+    Cost:
+      vault: 5000.0
+    
+    # [Advanced] Mode Selection System
+    # Users pick 'RED' or 'BLUE' instead of just getting an effect.
+    Modes:
+      RED:
+        Description: "Red Particles"
+        Effects:
+          - Type: PARTICLE
+            Particular: REDSTONE
+            Color: "255,0,0"
+      BLUE:
+        Description: "Blue Particles"
+        Effects:
+          - Type: PARTICLE
+            Particular: REDSTONE
+            Color: "0,0,255"
 ```
+

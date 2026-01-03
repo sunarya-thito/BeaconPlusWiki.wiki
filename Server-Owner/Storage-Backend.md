@@ -87,4 +87,50 @@ If you see "Failed to connect" errors, check these common issues:
 *   **Firewall**: Is port `3306` open on the database host?
 *   **Timeout**: Set `Auto Reconnect: true` in your `storage.yml` to prevent the connection from dying overnight.
 *   **SSL**: Try toggling `Use SSL` to `false` if your host uses a self-signed certificate.
-*   **Permissions**: The database user needs `SELECT`, `INSERT`, `UPDATE`, `DELETE`, and `CREATE` rights.
+
+---
+
+## 5. Configuration Blueprint
+Copy this template to your `storage.yml`.
+
+```yaml
+# ==========================================
+# STORAGE CONFIGURATION BLUEPRINT
+# ==========================================
+
+Storage:
+  # Choose specific storage for Beacons data
+  # Options: WORLD, JSON, SQLITE, MYSQL
+  Beacon Storage Type: SQLITE
+  
+  # Choose specific storage for Player data
+  # Options: JSON, MYSQL
+  Player Storage Type: JSON
+
+  # ----------------------------------------
+  # MYSQL SETTINGS (If used)
+  # ----------------------------------------
+  MySQL:
+    Host: "127.0.0.1"
+    Port: 3306
+    Database Name: "beaconplus"
+    Username: "root"
+    Password: "password"
+    
+    # Table Names (Change if conflicts exist)
+    Players Table: "beaconplus_players"
+    Beacons Table: "beaconplus_beacons"
+    
+    # Connection Properties
+    Use SSL: false
+    Auto Reconnect: true
+    Pool Size: 10       # Max concurrent connections
+
+  # ----------------------------------------
+  # CACHE SETTINGS
+  # ----------------------------------------
+  # How long to keep player data in memory after they quit?
+  # Helps if players rejoin quickly.
+  Cache Duration: 5m
+```
+
