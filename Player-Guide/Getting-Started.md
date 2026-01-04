@@ -22,9 +22,9 @@ Unlike normal beacons, enhanced beacons provide a wide range of powerful effects
 ---
 
 ### Links to Detailed Guides
-- [Managing Your Beacons](-Managing-Beacons)
-- [Upgrading Effects](-Upgrading-Effects)
-- [Access Control](-Access-Control)
+- [Managing Your Beacons](Managing-Beacons.md)
+- [Upgrading Effects](Upgrading-Effects.md)
+- [Access Control](Access-Control.md)
 
 
 
